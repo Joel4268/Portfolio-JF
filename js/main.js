@@ -1,108 +1,116 @@
 (function () {
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  var D = 'https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/', GH = 'https://github.com/ferdinand4-jf';
-  var ico = function (n) { return D + n + '/' + n + '-original.svg'; };
-
+  var D = 'https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/', ico = function (n) { return D + n + '/' + n + '-original.svg'; };
+  var red = matchMedia('(prefers-reduced-motion:reduce)').matches;
   /* Parcours (identique au CV) */
-  var BUL = ['Conception et mise en œuvre complète de DockerOpt, plateforme de visualisation et d\'optimisation des ressources des applications conteneurisées sous Docker (déployée en production).', 'Mise en place de la collecte de métriques système et conteneurs avec Prometheus et cAdvisor ; développement de l\'interface de supervision responsive en React.js / Vite et du backend Node.js avec PostgreSQL.', 'Conteneurisation globale, configuration de pipelines CI/CD Jenkins (build, tests, déploiement automatisé) et sécurisation des processus d\'intégration continue.'];
+  var BUL = ['Conception et mise en œuvre complète de DockerOpt, plateforme de visualisation et d\'optimisation des ressources des applications conteneurisées sous Docker (déployée en production : docker-opt.duckdns.org).', 'Collecte de métriques système et conteneurs avec Prometheus et cAdvisor ; interface de supervision responsive en React.js / Vite et backend Node.js avec PostgreSQL.', 'Conteneurisation globale, pipelines CI/CD Jenkins (build, tests, déploiement automatisé) et sécurisation des processus d\'intégration continue.'];
   var TL = [
-    ['Formation', [
-      ['2025 – 2026', 'Fianarantsoa', 'Master 2 Professionnel en Informatique', 'ENI Fianarantsoa', '', ''],
-      ['2024 – 2025', 'Fianarantsoa', 'Master 1 Professionnel en Informatique', 'ENI Fianarantsoa', '', ''],
-      ['2021 – 2024', 'Fianarantsoa', 'Licence Professionnelle en Informatique', 'ENI Fianarantsoa · Mention Bien', '', ''],
-      ['2020 – 2021', 'Ambalavao', 'Baccalauréat Série C', 'Lycée Joël Sylvain, Ambalavao · Mention Assez-Bien', '', '']]],
-    ['Expériences', [
-      ['Depuis 2025', 'Fianarantsoa, Madagascar (CDD)', 'Développeur DevOps & Full Stack', 'ITDC MADA', BUL, 'Prometheus · cAdvisor · Node.js · PostgreSQL · React.js · Vite · Docker · Jenkins · Git / GitHub']]],
-    ['Stages & projets académiques', [
-      ['02/2026', 'Projet académique', 'Audit des retraits bancaires', 'ENI Fianarantsoa – Projet académique', 'Application web de supervision, d\'analyse et de contrôle des opérations de retraits bancaires.', 'Django · Python · PostgreSQL'],
-      ['10/2025 – 12/2025', 'Projet de fin d\'études', 'Plateforme de recrutement et de recherche d\'emploi', 'ENI Fianarantsoa – Projet de Fin d\'Études (Master 1)', 'Conception et réalisation d\'une plateforme web centralisant la gestion des offres et des candidatures.', 'React JS · Express JS · PostgreSQL'],
-      ['03/2025 – 05/2025', 'Projet académique', 'Gestion des salaires des professeurs', 'ENI Fianarantsoa – Projet académique', 'Application mobile de suivi administratif et d\'automatisation des données salariales du corps enseignant.', 'Java · MySQL'],
-      ['08/2023 – 11/2023', 'Stage', 'Stage – Suivi d\'emploi des étudiants', 'Faculté des Sciences de Fianarantsoa – Stage', 'Application mobile d\'insertion professionnelle pour le suivi et la gestion des parcours étudiants.', 'Flutter · Dart · Express JS · MySQL'],
-      ['09/2022 – 12/2022', 'Stage', 'Stage – Gestion des pavillons', 'Commune Urbaine d\'Ambalavao – Stage', 'Conception et implémentation d\'une application web de gestion administrative du parc immobilier municipal.', 'Laravel · MySQL · JavaScript']]]
+    ['2020 – 2021', 'f', 'Baccalauréat Série C', 'Lycée Joël Sylvain, Ambalavao · Mention Assez-Bien'],
+    ['2021 – 2024', 'f', 'Licence Professionnelle en Informatique', 'ENI Fianarantsoa · Mention Bien'],
+    ['09/2022 – 12/2022', 's', 'Gestion des pavillons', 'Stage · Commune Urbaine d\'Ambalavao', 'Conception et implémentation d\'une application web de gestion administrative du parc immobilier municipal.', 'Laravel · MySQL · JavaScript'],
+    ['08/2023 – 11/2023', 's', 'Suivi d\'emploi des étudiants', 'Stage · Faculté des Sciences de Fianarantsoa', 'Application mobile d\'insertion professionnelle pour le suivi et la gestion des parcours étudiants.', 'Flutter · Dart · Express JS · MySQL'],
+    ['2024 – 2025', 'f', 'Master 1 Professionnel en Informatique', 'ENI Fianarantsoa'],
+    ['03/2025 – 05/2025', 'a', 'Gestion des salaires des professeurs', 'Projet académique · ENI Fianarantsoa', 'Application mobile de suivi administratif et d\'automatisation des données salariales du corps enseignant.', 'Java · MySQL'],
+    ['En production', 'p', 'WebMap – Plateforme de géolocalisation santé', 'Recherche d\'hôpitaux et de centres de santé à Madagascar', 'Plateforme web de géolocalisation permettant de rechercher et de localiser les hôpitaux à Madagascar.', 'NestJS · PostgreSQL / PostGIS · Docker', null, 'https://web-map.duckdns.org'],
+    ['En production', 'p', 'VonjyMed – Plateforme médicale & dossiers de santé', 'Mise en relation patients / médecins et gestion sécurisée des dossiers de santé', 'Architecture réactive NestJS / Next.js avec stockage d\'objets et de documents volumineux sous MinIO. Infrastructure conteneurisée Docker, chaîne d\'intégration Jenkins, sécurisation HTTPS avec Certbot.', 'TypeScript · NestJS · Next.js · PostgreSQL · MinIO · Docker · Jenkins', null, 'https://app-web-vonjy-med.duckdns.org'],
+    ['En production', 'p', 'EpiMad – Plateforme de suivi épidémiologique', 'Collecte et cartographie de données de santé à Madagascar', 'Plateforme web cartographique complète (frontend web, API REST FastAPI, base PostgreSQL / PostGIS). Déploiement automatisé avec Jenkins, reverse proxy Nginx et certificat SSL automatique Certbot.', 'Docker · Jenkins · Nginx · FastAPI · PostgreSQL / PostGIS · Certbot', null, 'https://epimad.duckdns.org'],
+    ['04/2026 – 09/2026', 'p', 'Développeur DevOps & Full Stack (CDD)', 'ITDC MADA · Fianarantsoa, Madagascar · Projet DockerOpt', BUL, 'Prometheus · cAdvisor · Node.js · PostgreSQL · React.js · Vite · Docker · Jenkins · Git / GitHub', null, 'https://docker-opt.duckdns.org'],
+    ['10/2025 – 12/2025', 'a', 'Plateforme de recrutement et de recherche d\'emploi', 'Projet de fin d\'études (Master 1) · ENI Fianarantsoa', 'Conception et réalisation d\'une plateforme web centralisant la gestion des offres et des candidatures.', 'React JS · Express JS · PostgreSQL'],
+    ['2025 – 2026', 'f', 'Master 2 Professionnel en Informatique', 'ENI Fianarantsoa'],
+    ['02/2026', 'a', 'Audit des retraits bancaires', 'Projet académique · ENI Fianarantsoa', 'Application web de supervision, d\'analyse et de contrôle des opérations de retraits bancaires.', 'Django · Python · PostgreSQL']
   ];
+  var TY = { f: 'Formation', p: 'Expérience professionnelle', s: 'Stage', a: 'Projet académique' };
   var EXP = [
-    ['DockerOpt', 'Supervision et optimisation des ressources Docker : analyse en temps réel de la consommation des conteneurs, avec pipeline Jenkins automatisé.', 'Docker · Jenkins · Prometheus · cAdvisor · Node.js · React · PostgreSQL', 'https://docker-opt.duckdns.org', 'DevOps,Web'],
-    ['EpiMad', 'Plateforme de suivi épidémiologique : collecte et cartographie des données de santé à Madagascar, avec API FastAPI, Nginx et SSL Certbot.', 'FastAPI · PostgreSQL/PostGIS · Jenkins · Nginx · Certbot', 'https://epimad.duckdns.org', 'Santé,DevOps,Web'],
-    ['VonjyMed', 'Plateforme médicale qui met en relation patients et médecins, avec dossiers de santé sécurisés et stockage de documents sous MinIO.', 'NestJS · Next.js · MinIO · PostgreSQL · Docker · Jenkins', 'https://app-web-vonjy-med.duckdns.org', 'Santé,Web'],
-    ['WebMap', 'Plateforme de géolocalisation pour rechercher et localiser les hôpitaux et centres de santé à Madagascar.', 'React · NestJS · PostgreSQL/PostGIS · Docker · Nginx', 'https://web-map.duckdns.org', 'Santé,Web']
+    ['DockerOpt', 'Plateforme de visualisation et d\'optimisation des ressources des applications conteneurisées sous Docker : analyse en temps réel de la consommation, avec pipeline CI/CD Jenkins automatisé.', 'Docker · Jenkins · Prometheus · cAdvisor · Node.js · React.js · Vite · PostgreSQL', 'https://docker-opt.duckdns.org', 'DevOps,Web'],
+    ['EpiMad', 'Plateforme de suivi épidémiologique : collecte et cartographie de données de santé à Madagascar, avec API REST FastAPI, reverse proxy Nginx et certificat SSL Certbot.', 'Docker · Jenkins · Nginx · FastAPI · PostgreSQL / PostGIS · Certbot', 'https://epimad.duckdns.org', 'Santé,DevOps,Web'],
+    ['VonjyMed', 'Plateforme médicale qui met en relation patients et médecins, avec dossiers de santé sécurisés et stockage de documents volumineux sous MinIO.', 'TypeScript · NestJS · Next.js · PostgreSQL · MinIO · Docker · Jenkins', 'https://app-web-vonjy-med.duckdns.org', 'Santé,Web'],
+    ['WebMap', 'Plateforme web de géolocalisation pour rechercher et localiser les hôpitaux et centres de santé à Madagascar.', 'NestJS · PostgreSQL / PostGIS · Docker', 'https://web-map.duckdns.org', 'Santé,Web']
   ];
-
   var SK = [['Frontend', ['HTML5:html5', 'CSS3:css3', 'JavaScript:javascript', 'TypeScript:typescript', 'React.js:react', 'Next.js:nextjs']],
     ['Backend', ['Node.js:nodejs', 'NestJS:nestjs', 'Express.js:express', 'Python:python', 'FastAPI:fastapi', 'Django:django', 'PHP:php', 'Laravel:laravel']],
     ['Bases de données', ['PostgreSQL / PostGIS:postgresql', 'MySQL:mysql', 'SQLite:sqlite']],
     ['Mobile', ['Flutter:flutter', 'Dart:dart', 'Java:java', 'Android Studio:androidstudio']],
-    ['DevOps & outils', ['Docker:docker', 'Jenkins CI/CD:jenkins', 'Git / GitHub:github', 'Nginx:nginx', 'Certbot:', 'Prometheus:prometheus', 'cAdvisor:', 'Linux:linux']],
-    ['Cloud & serveurs', ['AWS:amazonwebservices', 'Google Cloud:googlecloud', 'Serveurs VPS:']],
+    ['DevOps & outils', ['Docker:docker', 'Jenkins CI/CD:jenkins', 'Git / GitHub:github', 'Nginx:nginx', 'Certbot:', 'Workflows CI/CD:', 'Prometheus:prometheus', 'cAdvisor:', 'Grafana:grafana', 'Administration Linux:linux']],
+    ['Cloud & serveurs', ['Serveurs VPS:']],
     ['Langues', ['Français (courant):', 'Anglais (niveau scolaire):']],
     ['Loisirs', ['Musique:', 'Football:', 'Voyages:']]];
-  var shot = function (u) { return 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(u) + '?w=900&h=560'; }, shot2 = function (u) { return 'https://image.thum.io/get/width/900/crop/560/' + u; };
+  var shot = function (u) { return 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(u) + '?w=1000&h=625'; }, shot2 = function (u) { return 'https://image.thum.io/get/width/1000/crop/625/' + u; };
+  var ARR = '<i class="mi">north_east</i>';
 
-  var shot = function (u) { return 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(u) + '?w=900&h=560'; }, shot2 = function (u) { return 'https://image.thum.io/get/width/900/crop/560/' + u; };
-
-  /* Rendu */
-  $('#tl').innerHTML = TL.map(function (g) {
-    return '<h3 class="gh">' + g[0] + '</h3>' + g[1].map(function (t) {
-      var d = Array.isArray(t[4]) ? '<ul class="bl">' + t[4].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : (t[4] ? '<p>' + t[4] + '</p>' : '');
-      return '<article class="ti"><div class="tn"><time>' + t[0] + '</time></div><div class="tb"><p class="meta">' + (g[0] === 'Formation' ? '' : '<span class="tg">' + (g[0] === 'Expériences' ? 'Expérience pro' : t[1]) + '</span>') + (g[0] === 'Formation' ? t[1] : (g[0] === 'Expériences' ? t[1] : '')) + '</p><h3>' + t[2] + '</h3><p class="sub">' + t[3] + '</p>' + d + (t[5] ? '<p class="stk">' + t[5] + '</p>' : '') + '</div></article>';
-    }).join('');
-  }).join('');
-  $('#slider').innerHTML = EXP.map(function (p) {
-    var tg = p[4].split(','), st = p[2].split(' · ');
-    return '<a class="pr" href="' + p[3] + '" target="_blank" rel="noopener noreferrer" data-t="' + p[4] + '"><div class="pi"><span class="live"><i></i>En ligne</span><div class="tags">' + tg.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div><div class="bw"><div class="bar"><i></i><i></i><i></i><span>' + p[3].replace('https://', '') + '</span></div><img loading="lazy" alt="Aperçu de ' + p[0] + '" src="' + shot(p[3]) + '" data-alt="' + shot2(p[3]) + '" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\'}"></div></div><div class="pb"><span class="n">' + p[0] + '</span><span class="go"><i class="mi">north_east</i></span><span class="d">' + p[1] + '<span class="stack">' + st.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</span></span></div></a>';
-  }).join('');
-  var cats = ['Tous', 'DevOps', 'Santé', 'Web'];
-  $('#flts').innerHTML = cats.map(function (c, i) { return '<button class="flt' + (i ? '' : ' on') + '" data-f="' + c + '">' + c + '</button>'; }).join('') + '<span class="cnt" id="cnt"></span>';
-  $('#mq').innerHTML = SK.map(function (g) { return '<div class="sk rv"><h4>' + g[0] + '</h4><div>' + g[1].map(function (s) { var a = s.split(':'); return '<span class="ch">' + (a[1] ? '<img loading="lazy" src="' + ico(a[1]) + '" alt="" onerror="this.remove()">' : '') + a[0] + '</span>'; }).join('') + '</div></div>'; }).join('');
-
-  /* Titres : les mots montent un à un (l'accent reste en italique) */
-  $$('.rh').forEach(function (el) {
-    var i = 0, lab = el.textContent, w = function (t) { return t.split(/\s+/).filter(Boolean).map(function (x) { return '<span class="wd"><span style="--i:' + (i++) + '">' + x + '</span></span>'; }).join(' '); };
-    el.setAttribute('aria-label', lab);
-    el.innerHTML = [].map.call(el.childNodes, function (n) { return n.nodeType === 3 ? w(n.textContent) : '<em>' + w(n.textContent) + '</em>'; }).join(' ');
-  });
-
-  /* Apparitions, menu, défilement */
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
-  $$('.rv,.rh').forEach(function (el) { io.observe(el); });
-  var burger = $('#burger'), menu = $('#menu'), cur = $('#curtain'), cl = $('#cl'), ph = $('.ph img'), ti = $$('.ti'), tl = $('#tl'), busy = false;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, secs = $$('main section[id]'), links = $$('.menu a');
-  function closeMenu() { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }
-  burger.onclick = function () { var o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
-
-  /* Rideau : 5 bandes descendent, la page saute à la section, puis le rideau se relève */
-  function go(el, label, hash) {
-    closeMenu();
-    var jump = function () { el.scrollIntoView({ behavior: 'instant', block: 'start' }); if (hash) history.replaceState(null, '', hash); };
-    if (reduce) return jump();
-    if (busy) return; busy = true; cl.textContent = label; cur.dataset.s = 'in';
-    setTimeout(function () { jump(); cur.dataset.s = 'out'; setTimeout(function () { cur.removeAttribute('data-s'); busy = false; }, 1100); }, 1150);
+  /* Parcours : un petit menu, une chronologie par catégorie (récent en haut) */
+  var TABS = [['f', 'Formation'], ['p', 'Expérience professionnelle'], ['s', 'Stage'], ['a', 'Projet académique']];
+  function itemHTML(t, n) {
+    var d = Array.isArray(t[4]) ? '<ul class="bl">' + t[4].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : (t[4] ? '<p class="d">' + t[4] + '</p>' : '');
+    var pr = t[7] ? '<a class="lk2" href="' + t[7] + '" target="_blank" rel="noopener noreferrer">Ouvrir le projet en ligne <i class="mi">north_east</i></a>' : '';
+    return '<article class="ti' + (t[7] ? ' pro' : '') + '" style="--n:' + n + '"><span class="no">' + (n < 9 ? '0' : '') + (n + 1) + '</span><div class="glass"><div class="th"><time>' + t[0] + '</time><span class="tt tp-' + t[1] + '">' + t[6] + '</span></div><h3>' + t[2] + '</h3><p class="sb">' + t[3] + '</p>' + d + (t[5] ? '<p class="st2">' + t[5] + '</p>' : '') + pr + '</div></article>';
   }
-  $$('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var el = document.querySelector(a.getAttribute('href')); if (!el) return;
-      e.preventDefault(); go(el, el.dataset.l || a.textContent.trim(), a.getAttribute('href'));
+  var TYL = { f: 'Formation', p: 'Expérience professionnelle', s: 'Stage', a: 'Projet académique' };
+  TL.forEach(function (t) { t[6] = t[6] || (t[2].indexOf('plateforme de recrutement') > -1 || t[3].indexOf('fin d') > -1 ? 'Projet de fin d\'études' : TYL[t[1]]); });
+  var tlw = $('#tl');
+  function tlScroll() {
+    var its = $$('.ti'), mid = innerHeight * .5, best = null, bd = 1e9;
+    its.forEach(function (t) { var r = t.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = t; } });
+    its.forEach(function (t) { t.classList.toggle('act', t === best); });
+    tlw.style.setProperty('--p', Math.max(0, Math.min(tlw.offsetHeight, mid - tlw.getBoundingClientRect().top)) + 'px');
+  }
+  function showTab(k) {
+    tlw.innerHTML = TL.filter(function (t) { return t[1] === k; }).reverse().map(itemHTML).join('');
+    $$('.tab').forEach(function (b) { var on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    tlScroll();
+  }
+  $('#tabs').innerHTML = TABS.map(function (x) { return '<button type="button" role="tab" class="tab tb-' + x[0] + '" data-k="' + x[0] + '">' + x[1] + '<b>' + TL.filter(function (t) { return t[1] === x[0]; }).length + '</b></button>'; }).join('');
+  $('#tabs').onclick = function (e) { var b = e.target.closest('.tab'); if (b) showTab(b.dataset.k); };
+  addEventListener('scroll', tlScroll, { passive: true });
+  showTab('f');
+
+  /* Projets : capture du site + filtres */
+  $('#slider').innerHTML = EXP.map(function (p, i) {
+    return '<a class="glass pj rv" href="' + p[3] + '" target="_blank" rel="noopener noreferrer" data-t="' + p[4] + '"><div class="pb p' + (i + 1) + '"><img loading="lazy" alt="Aperçu de ' + p[0] + '" src="' + shot(p[3]) + '" data-alt="' + shot2(p[3]) + '" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\'}else{this.remove()}"><em><i></i>En ligne</em><span>' + p[0] + '</span></div><div class="t"><div class="cats">' + p[4].split(',').map(function (c) { return '<b>' + c + '</b>'; }).join('') + '</div><p>' + p[1] + '</p><div class="ch">' + p[2].split(' · ').map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div></div><span class="go">Ouvrir le projet ' + ARR + '</span></a>';
+  }).join('');
+  $('#flts').innerHTML = ['Tous', 'DevOps', 'Santé', 'Web'].map(function (c, i) { return '<button type="button" class="flt' + (i ? '' : ' on') + '" data-f="' + c + '">' + c + '</button>'; }).join('');
+  $('#flts').onclick = function (e) {
+    var b = e.target.closest('.flt'); if (!b) return;
+    $$('.flt').forEach(function (x) { x.classList.toggle('on', x === b); });
+    $$('.pj').forEach(function (c) { c.classList.toggle('off', b.dataset.f !== 'Tous' && c.dataset.t.split(',').indexOf(b.dataset.f) < 0); });
+  };
+
+  /* Compétences */
+  var SKC = ['#6c63ff', '#2f7fd1', '#17a2a2', '#e07b3c', '#2f7fd1', '#6c63ff', '#17a2a2', '#e07b3c'];
+  function chips(g) { return g[1].map(function (s) { var a = s.split(':'); return '<span' + (a[1] ? '' : ' class="n"') + '>' + (a[1] ? '<img loading="lazy" src="' + ico(a[1]) + '" alt="" onerror="this.remove()">' : '') + a[0] + '</span>'; }).join(''); }
+  function showSk(k) {
+    $('#mq').innerHTML = k === 'all' ? '<div class="skall">' + SK.map(function (g) { return '<div class="glass sg"><h4>' + g[0] + '</h4><div class="sk">' + chips(g) + '</div></div>'; }).join('') + '</div>' : '<div class="glass sg one"><h4>' + SK[k][0] + '<b>' + SK[k][1].length + '</b></h4><div class="sk">' + chips(SK[k]) + '</div></div>';
+    $$('#sktabs .tab').forEach(function (b) { var on = b.dataset.k === String(k); b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  }
+  var skTot = SK.reduce(function (s, g) { return s + g[1].length; }, 0);
+  $('#sktabs').innerHTML = '<button type="button" role="tab" class="tab" data-k="all" style="--c:#0f2f4f">Tous<b>' + skTot + '</b></button>' + SK.map(function (g, i) { return '<button type="button" role="tab" class="tab" data-k="' + i + '" style="--c:' + SKC[i] + '">' + g[0] + '<b>' + g[1].length + '</b></button>'; }).join('');
+  $('#sktabs').onclick = function (e) { var b = e.target.closest('.tab'); if (b) showSk(b.dataset.k === 'all' ? 'all' : +b.dataset.k); };
+  showSk(0);
+
+  /* Menu mobile, apparitions, compteurs */
+  var dd = $('#dd'), mb = $('#mb');
+  function setM(o) { dd.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); }
+  mb.onclick = function (e) { e.stopPropagation(); setM(!dd.classList.contains('open')); };
+  document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setM(false); });
+  $('#menu').onclick = function (e) { if (e.target.closest('a')) setM(false); };
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') setM(false); });
+  var io = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .12 });
+  $$('.rv').forEach(function (n) { io.observe(n); });
+  function count(el) { var n = +el.dataset.n, s = el.dataset.s || '', t0 = null; if (red) { el.textContent = n + s; return; } (function f(t) { t0 = t0 || t; var p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))) + s; if (p < 1) requestAnimationFrame(f); })(performance.now()); }
+  var co = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { count(x.target); co.unobserve(x.target); } }); }, { threshold: .5 });
+  $$('[data-n]').forEach(function (n) { co.observe(n); });
+
+  /* Curseur : cercle qui suit la souris + point, "Voir" sur les projets */
+  if (!red && !matchMedia('(hover:none)').matches) {
+    var cur = $('#cur'), dot = $('#dot'), mx = -100, my = -100, cx = -100, cy = -100;
+    addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)'; cur.classList.add('on'); dot.classList.add('on'); });
+    document.addEventListener('pointerleave', function () { cur.classList.remove('on'); dot.classList.remove('on'); });
+    (function lp() { cx += (mx - cx) * .14; cy += (my - cy) * .14; cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; requestAnimationFrame(lp); })();
+    document.body.addEventListener('pointerover', function (e) {
+      var n = e.target.closest('a,button,.sk span,.flt,input,textarea'); if (!n) return; var pj = n.classList.contains('pj');
+      cur.classList.add('h'); cur.classList.toggle('v', pj); cur.textContent = pj ? 'Voir' : '';
+      n.addEventListener('pointerleave', function () { cur.classList.remove('h', 'v'); cur.textContent = ''; }, { once: true });
     });
-  });
-
-  /* Filtres des projets */
-  var cards2 = $$('.pr'), cnt = $('#cnt');
-  function filt(f) {
-    var n = 0; cards2.forEach(function (c) { var ok = f === 'Tous' || c.dataset.t.split(',').indexOf(f) > -1; c.hidden = !ok; if (ok) n++; });
-    cnt.textContent = n + (n > 1 ? ' projets affichés' : ' projet affiché');
-    $$('.flt').forEach(function (b) { b.classList.toggle('on', b.dataset.f === f); });
   }
-  $$('.flt').forEach(function (b) { b.onclick = function () { filt(b.dataset.f); }; }); filt('Tous');
-
-  $$('.pr').forEach(function (c) { c.addEventListener('mousemove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
-  function onScroll() {
-    var y = scrollY, mid = innerHeight * .5, best = null, bd = 1e9, cur2 = null;
-    ph.style.transform = 'translateY(' + Math.min(y, 600) * .03 + 'px) scale(1.15)';
-    ti.forEach(function (t) { var r = t.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = t; } });
-    ti.forEach(function (t) { t.classList.toggle('act', t === best); });
-    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= innerHeight * .4) cur2 = s.id; });
-    links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur2); });
-  }
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* Formulaire */
   emailjs.init('gZlLcr5SoH6DT0ScF'); var form = $('#form'), st = $('#status'), btn = $('#send');
