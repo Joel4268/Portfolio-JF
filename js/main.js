@@ -31,7 +31,7 @@
     ['Backend', ['Node.js:nodejs', 'NestJS:nestjs', 'Express.js:express', 'Python:python', 'FastAPI:fastapi', 'Django:django', 'PHP:php', 'Laravel:laravel']],
     ['Bases de données', ['PostgreSQL / PostGIS:postgresql', 'MySQL:mysql', 'SQLite:sqlite']],
     ['Mobile', ['Flutter:flutter', 'Dart:dart', 'Java:java', 'Android Studio:androidstudio']],
-    ['DevOps & outils', ['Docker:docker', 'Jenkins CI/CD:jenkins', 'Git / GitHub:github', 'Nginx:nginx', 'Certbot:', 'Prometheus:prometheus', 'cAdvisor:', 'Linux:linux']],
+    ['DevOps & outils', ['Docker:docker', 'Jenkins CI/CD:jenkins', 'Git / GitHub:github', 'Nginx:nginx', 'Certbot:', 'Workflows CI/CD:', 'Prometheus:prometheus', 'cAdvisor:', 'Grafana:grafana', 'Linux:linux']],
     ['Cloud & serveurs', ['AWS:amazonwebservices', 'Google Cloud:googlecloud', 'Serveurs VPS:']],
     ['Langues', ['Français (courant):', 'Anglais (niveau scolaire):']],
     ['Loisirs', ['Musique:', 'Football:', 'Voyages:']]];
